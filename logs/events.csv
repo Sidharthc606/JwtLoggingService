@@ -1,0 +1,5 @@
+2025-09-15 08:24:03,INFO,,,Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-15 08:24:03,INFO,,,Graceful shutdown complete
+2025-09-15 08:24:03,INFO,,,Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-15 08:24:03,INFO,,,HikariPool-1 - Shutdown initiated...
+2025-09-15 08:24:03,INFO,,,HikariPool-1 - Shutdown completed.

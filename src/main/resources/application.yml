@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: SecureAuthService
+  mvc:
+    throw-exception-if-no-handler-found: true
+    web:
+      resources:
+        add-mappings: false
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    target-db: ${SPRING_DATASOURCE_TARGET_DB}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      externalServiceCB:
+        registerHealthIndicator: true
+        slidingWindowSize: 5
+        minimumNumberOfCalls: 3
+        failureRateThreshold: 50
+        waitDurationInOpenState: 40s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        eventConsumerBufferSize: 10
+
+#      DBFailure:
+#        registerHealthIndicator: true
+#        slidingWindowSize: 5
+#        minimumNumberOfCalls: 3
+#        failureRateThreshold: 50
+#        waitDurationInOpenState: 40s
+#        permittedNumberOfCallsInHalfOpenState: 3
+#        automaticTransitionFromOpenToHalfOpenEnabled: true
+#        eventConsumerBufferSize: 10
+
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,circuitbreakers
+  endpoint:
+    health:
+      show-details: always
+
+jwt:
+  secret: ${SPRING_JWT_SECRET}
+  expirationMs: ${SPRING_JWT_EXPIRATION}
+  refreshExpirationMs: ${SPRING_JWT_REFRESH_EXPIRATION}
+
+ratelimiter:
+  maxAttempts: ${NUMBER_OF_ATTEMPTS}
+  blockTimeMs: ${BLOCK_TIME_IN_MS}
+  windowMs: ${WINDOW_TIME_IN_MS}

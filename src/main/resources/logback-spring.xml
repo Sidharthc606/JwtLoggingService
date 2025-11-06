@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Logback configuration for CSV logging.
+    @author Shriraj
+-->
+<configuration>
+    <appender name="CSV_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/events.csv</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/events-%d{yyyy-MM-dd-HH-mm}.csv</fileNamePattern>
+            <maxHistory>60</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <!-- timestamp, level, eventType, username, message -->
+            <pattern>%date{yyyy-MM-dd HH:mm:ss},%level,%X{eventType},%X{username},%msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.hdfclife.secureauthservice" level="INFO" additivity="false">
+        <appender-ref ref="CSV_FILE" />
+        <appender-ref ref="CONSOLE" />
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="CSV_FILE" />
+        <appender-ref ref="CONSOLE" />
+    </root>
+</configuration>
